@@ -405,6 +405,8 @@ The project built a trader and an ingestor that trust the exchange rather than t
 
 ## Appendix: reproducibility
 
+All code is at [github.com/KushalSuvan/detecting-market-regimes](https://github.com/KushalSuvan/detecting-market-regimes). Data, virtual environments and API keys are not included.
+
 | Component | Repository | Run |
 | --- | --- | --- |
 | Trader | `trader/` | `uv run python main.py` (testnet); `uv run pytest` (25 tests) |

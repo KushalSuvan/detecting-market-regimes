@@ -129,7 +129,7 @@ const lerp = (a, b, t) => {
   T(s, "Detecting\nmarket regimes", { x: M, y: 1.3, w: 10, h: 2.6, fontFace: HEAD, fontSize: 66, color: P.ink, lineSpacingMultiple: 0.92, objectName: "!!title" });
   T(s, "A trader that reconciles, a pipeline you can replay, and the methods on top.", { x: M, y: 4.0, w: 11.5, h: 0.5, fontFace: LIGHT, fontSize: 20, color: P.dim });
   T(s, "Kushal Suvan Jenamani", { x: M, y: 4.6, w: 8, h: 0.4, fontFace: HEAD, fontSize: 18, color: P.ink });
-  mono(s, "IMT2022057  ·  INSTRUCTOR: PROF. VIVEK YADAV", { x: M, y: 5.02, w: 8, h: 0.28, fontSize: 10 });
+  mono(s, "IMT2022057  ·  INSTRUCTOR: PROF. VIVEK YADAV  ·  GITHUB.COM/KUSHALSUVAN/DETECTING-MARKET-REGIMES", { x: M, y: 5.02, w: 11.5, h: 0.28, fontSize: 10, hyperlink: { url: "https://github.com/KushalSuvan/detecting-market-regimes" } });
   barcode(s, 6.55, 1.25);
   const yr = (y) => M + ((y - 2007.5) * 12) * (CW / BARCODE.length);
   for (const y of [2008, 2012, 2016, 2020, 2024]) mono(s, String(y), { x: yr(y) - 0.3, y: 6.65, w: 0.6, h: 0.25, fontSize: 9, color: P.faint, align: "center" });

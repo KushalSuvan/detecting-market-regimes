@@ -9,7 +9,7 @@ IMG = D.parent / "build" / "img"
 
 # ---- cover details: fill these in -------------------------------------------
 AUTHOR = "Kushal Suvan Jenamani"
-DETAILS = ["Roll no. IMT2022057", "Project Elective", "Instructor: Prof. Vivek Yadav"]
+DETAILS = ["Roll no. IMT2022057", "Project Elective", "Instructor: Prof. Vivek Yadav", "github.com/KushalSuvan/detecting-market-regimes"]
 DATE = "December 2026"
 # -----------------------------------------------------------------------------
 
@@ -261,7 +261,7 @@ toc_html += "</ol></section>"
 
 who = ""
 if AUTHOR:
-    who = f'<div class="who"><div class="eb">SUBMITTED BY</div><div class="author">{AUTHOR}</div>' + "".join(f'<div class="det">{d}</div>' for d in DETAILS) + "</div>"
+    who = f'<div class="who"><div class="eb">SUBMITTED BY</div><div class="author">{AUTHOR}</div>' + "".join(f'<div class="det"><a href="https://{d}">{d}</a></div>' if d.startswith("github.com") else f'<div class="det">{d}</div>' for d in DETAILS) + "</div>"
 cover = f'''<section class="cover">
 <div class="eb">PROJECT ELECTIVE REPORT &nbsp;·&nbsp; {DATE.upper()}</div>
 <div class="rule"></div>
