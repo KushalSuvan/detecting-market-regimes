@@ -1,0 +1,5 @@
+# ADR-0006: Plain Parquet instead of Delta (for now)
+Status: Accepted · 2026-12-02 · partly supersedes ADR-0001 ("Delta Lake") and the mechanics of ADR-0005 (its 2 h retention still holds)
+**Context:** This is a teaching project, and Delta adds concepts to learn (transaction log, VACUUM, streaming checkpoints) before any of them is needed.
+**Decision:** Every table is plain Parquet. Bronze is a batch job that loads whatever is in landing, then deletes those landing files ("what's still in landing is what's new"), so no checkpoint is needed. Silver and gold are fully overwritten each run.
+**Consequences:** We lose atomic writes: a crash during an overwrite leaves a half-written silver or gold table until the next run, and a crash between bronze's append and its landing cleanup loads those files twice (silver drops duplicate diffs). No time travel, no row-level DELETE: retention works by deleting whole hourly folders. Revisit (switch back to Delta) when two jobs write the same table, or when moving to Azure or Databricks.

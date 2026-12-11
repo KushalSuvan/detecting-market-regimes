@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Detecting market regimes</title><style>@page {
+  size: A4;
+  margin: 22mm 24mm 24mm 24mm;
+  background: #0A0C12;
+  @bottom-left { content: "DETECTING MARKET REGIMES"; font: 6.5pt "JetBrains Mono"; letter-spacing: .22em; color: #4A5064; vertical-align: top; padding-top: 6mm; }
+  @bottom-right { content: counter(page, decimal-leading-zero); font: 6.5pt "JetBrains Mono"; letter-spacing: .1em; color: #8A90A2; vertical-align: top; padding-top: 6mm; }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+:root { --bg: #0A0C12; --ink: #ECEEF3; --body: #C9CDD6; --dim: #8A90A2; --faint: #4A5064; --line: #232836; --panel: #10131B; --amber: #F0A04B; --teal: #4FC3C7; --red: #E5534B; }
+html { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--body); font: 11.4pt/1.52 "EB Garamond", Garamond, serif; font-feature-settings: "onum" 1, "kern" 1, "liga" 1; hyphens: auto; }
+p { margin: 0 0 .62em; text-align: justify; orphans: 3; widows: 3; }
+b, strong { color: var(--ink); font-weight: 600; }
+em { color: var(--ink); }
+a { color: inherit; }
+
+.eb { font: 500 6.8pt "JetBrains Mono", monospace; letter-spacing: .24em; color: var(--dim); text-transform: uppercase; }
+
+/* ---------------- cover */
+.cover { page: cover; height: 297mm; box-sizing: border-box; padding: 26mm 24mm 20mm; position: relative; break-after: page; }
+.cover .rule { width: 14mm; height: 1.2pt; background: var(--amber); margin: 46mm 0 9mm; }
+.cover h1 { font: 400 50pt/1.02 "EB Garamond"; color: var(--ink); margin: 0; letter-spacing: -.01em; }
+.cover .sub { font: italic 15pt/1.4 "EB Garamond"; color: var(--dim); max-width: 120mm; margin: 9mm 0 0; text-align: left; }
+.cover .parts { margin-top: 16mm; display: flex; gap: 11mm; font: 7.4pt "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.cover .parts b { color: var(--amber); font-weight: 500; margin-right: 2mm; }
+.cover .who { margin-top: 18mm; }
+.cover .author { font: 400 17pt "EB Garamond"; color: var(--ink); margin-top: 2.5mm; }
+.cover .det { font: 10.5pt "EB Garamond"; color: var(--dim); }
+.cover .cbar { position: absolute; left: 24mm; right: 24mm; bottom: 20mm; }
+.cover .cbar .cap { margin-top: 3mm; color: var(--faint); font-size: 6pt; }
+svg.barcode { width: 100%; display: block; }
+svg.barcode .lab { font: 7.5px "JetBrains Mono"; fill: #4A5064; letter-spacing: .1em; }
+
+/* ---------------- contents */
+.toc { break-after: page; padding-top: 18mm; }
+.toc ol { list-style: none; padding: 0; margin: 12mm 0 0; }
+.toc li { display: grid; grid-template-columns: 14mm 1fr; border-top: .5pt solid var(--line); padding: 3.2mm 0 3.4mm; }
+.toc .tn { font: 8pt "JetBrains Mono"; color: var(--amber); letter-spacing: .1em; padding-top: 1.6mm; }
+.toc .tt { font: 400 17pt/1.2 "EB Garamond"; color: var(--ink); }
+.toc .ts { grid-column: 2; font: italic 9.6pt/1.4 "EB Garamond"; color: var(--dim); margin-top: .6mm; }
+
+/* ---------------- chapters */
+.chapter { break-before: page; }
+header.ch { position: relative; margin: 0 0 9mm; padding-top: 4mm; border-bottom: .5pt solid var(--line); padding-bottom: 6mm; }
+header.ch .bignum { position: absolute; right: -2mm; top: -10mm; font: 400 96pt/1 "EB Garamond"; color: #161A25; z-index: -1; }
+header.ch h2 { font: 400 30pt/1.1 "EB Garamond"; color: var(--ink); margin: 5mm 0 0; letter-spacing: -.005em; }
+h3 { font: 400 15pt/1.25 "EB Garamond"; color: var(--ink); margin: 7.5mm 0 2.5mm; break-after: avoid; }
+h3 .hn { font: 7.4pt "JetBrains Mono"; color: var(--amber); letter-spacing: .12em; margin-right: 3.2mm; vertical-align: .22em; }
+h3 + p, h3 + ul, h3 + ol { break-before: avoid; }
+
+ul, ol { margin: .2em 0 .9em; padding-left: 6mm; }
+li { margin: 0 0 .32em; padding-left: 1mm; }
+ul { list-style: none; }
+ul > li::before { content: "—"; color: var(--faint); margin-left: -6mm; display: inline-block; width: 6mm; }
+ol { list-style: none; counter-reset: n; }
+ol > li { counter-increment: n; }
+ol > li::before { content: counter(n, decimal-leading-zero); font: 7.2pt "JetBrains Mono"; color: var(--amber); margin-left: -7mm; display: inline-block; width: 7mm; vertical-align: .12em; }
+
+code { font: 8.6pt "JetBrains Mono"; color: #D4D8E0; background: #151925; padding: .2mm 1mm; border-radius: 1.2pt; }
+pre { background: var(--panel); border: .5pt solid var(--line); border-left: 1.2pt solid var(--amber); padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.4pt; line-height: 1.55; color: #C9CDD6; }
+
+blockquote { margin: 7mm 0 7mm; padding: 1mm 0 1mm 6mm; border-left: 1.2pt solid var(--amber); break-inside: avoid; }
+blockquote p { font: italic 15.5pt/1.38 "EB Garamond"; color: var(--ink); text-align: left; margin: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 6mm; font: 8.4pt/1.42 "Inter", sans-serif; break-inside: auto; }
+th { font: 500 6.4pt "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: left; padding: 0 4mm 2.2mm 0; border-bottom: .6pt solid var(--faint); vertical-align: bottom; }
+td { padding: 2.3mm 4mm 2.3mm 0; border-bottom: .5pt solid var(--line); vertical-align: top; color: #B5BAC5; }
+td:first-child { color: var(--ink); font-weight: 500; }
+tr { break-inside: avoid; }
+td code { font-size: 7.4pt; }
+
+figure { margin: 6mm 0 7mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border: .5pt solid var(--line); }
+figure.svg svg { width: 100%; display: block; }
+figcaption { font: italic 9.2pt/1.4 "EB Garamond"; color: var(--dim); margin-top: 3mm; text-align: left; }
+figcaption span { font: normal 6.6pt "JetBrains Mono"; letter-spacing: .18em; color: var(--amber); margin-right: 3mm; }
+
+svg.dia { font-family: "Inter", sans-serif; }
+svg.dia .n { font-size: 14px; font-weight: 500; fill: #ECEEF3; }
+svg.dia .q { font-size: 11.5px; fill: #8A90A2; }
+svg.dia .v { font: 11.5px "JetBrains Mono"; fill: #ECEEF3; }
+svg.dia .big { font: 18px "EB Garamond"; }
+svg.dia .lab { font: 500 9.5px "JetBrains Mono"; letter-spacing: .14em; fill: #8A90A2; }
+
+.eq { display: flex; align-items: center; margin: 4.5mm 0 5mm; padding: 3.5mm 0; border-top: .5pt solid var(--line); border-bottom: .5pt solid var(--line); break-inside: avoid; }
+.eq math { flex: 1; color: var(--ink); font-family: "Asana Math", "DejaVu Math TeX Gyre", math; font-size: 10.8pt; }
+.eq .eqn { font: 7.4pt "JetBrains Mono"; color: var(--faint); letter-spacing: .08em; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 9mm 0 0; border-top: .5pt solid var(--line); padding-top: 5mm; break-inside: avoid; }
+.stats .sv { font: 400 25pt/1.05 "EB Garamond"; color: var(--ink); font-feature-settings: "lnum" 1; }
+.stats > div:nth-child(3) .sv { color: var(--amber); }
+.stats .sl { font: 6.4pt/1.5 "JetBrains Mono"; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-top: 2mm; }
+
+.refs ol > li { font-size: 10.4pt; line-height: 1.42; margin-bottom: .5em; }
+.toc ol > li::before { content: none; display: none; }
+.toc li { padding: 2.6mm 0 2.8mm; }
+.toc .tt { font-size: 15.5pt; }
+</style></head>
+<body><section class="cover">
+<div class="eb">PROJECT ELECTIVE REPORT &nbsp;·&nbsp; DECEMBER 2026</div>
+<div class="rule"></div>
+<h1>Detecting<br>market regimes</h1>
+<p class="sub">A reconciling trader, a replayable order-book pipeline, and the regime-detection methods built on top.</p>
+<div class="parts"><span><b>01</b> Reconciliation</span><span><b>02</b> Pipeline</span><span><b>03</b> Methods</span></div>
+<div class="who"><div class="eb">SUBMITTED BY</div><div class="author">Kushal Suvan Jenamani</div><div class="det">Roll no. IMT2022057</div><div class="det">Project Elective</div><div class="det">Instructor: Prof. Vivek Yadav</div></div>
+<div class="cbar"><svg viewBox="0 0 760 108" class="barcode"><rect x="0.00" y="68.20" width="2.01" height="21.80" fill="#433C3C"/><rect x="3.25" y="35.38" width="2.01" height="54.62" fill="#8E6743"/><rect x="6.50" y="80.87" width="2.01" height="9.13" fill="#2E2F3B"/><rect x="9.74" y="84.48" width="2.01" height="5.52" fill="#292D3A"/><rect x="12.99" y="26.14" width="2.01" height="63.86" fill="#A67545"/><rect x="16.24" y="52.27" width="2.01" height="37.73" fill="#654F3F"/><rect x="19.49" y="46.38" width="2.01" height="43.62" fill="#725740"/><rect x="22.74" y="60.46" width="2.01" height="29.54" fill="#53453E"/><rect x="25.98" y="33.88" width="2.01" height="56.12" fill="#916943"/><rect x="29.23" y="70.05" width="2.01" height="19.95" fill="#403A3C"/><rect x="32.48" y="86.33" width="2.01" height="3.67" fill="#272C3A"/><rect x="35.73" y="64.15" width="2.01" height="25.85" fill="#4B403D"/><rect x="38.97" y="63.27" width="2.01" height="26.73" fill="#4D413D"/><rect x="42.22" y="52.62" width="2.01" height="37.38" fill="#644F3F"/><rect x="45.47" y="15.14" width="2.01" height="74.86" fill="#C48747"/><rect x="48.72" y="1.32" width="2.01" height="88.68" fill="#EC9E4B"/><rect x="51.97" y="1.94" width="2.01" height="88.06" fill="#EA9D4B"/><rect x="55.21" y="12.67" width="2.01" height="77.33" fill="#CB8B48"/><rect x="58.46" y="7.30" width="2.01" height="82.70" fill="#DA9449"/><rect x="61.71" y="8.98" width="2.01" height="81.02" fill="#D69149"/><rect x="64.96" y="3.17" width="2.01" height="86.83" fill="#E79B4A"/><rect x="68.21" y="11.44" width="2.01" height="78.56" fill="#CF8D48"/><rect x="71.45" y="9.94" width="2.01" height="80.06" fill="#D38F49"/><rect x="74.70" y="50.78" width="2.01" height="39.22" fill="#685140"/><rect x="77.95" y="45.76" width="2.01" height="44.24" fill="#745841"/><rect x="81.20" y="83.07" width="2.01" height="6.93" fill="#2B2E3A"/><rect x="84.44" y="85.71" width="2.01" height="4.29" fill="#282C3A"/><rect x="87.69" y="77.35" width="2.01" height="12.65" fill="#33333B"/><rect x="90.94" y="64.33" width="2.01" height="25.67" fill="#4B403D"/><rect x="94.19" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="97.44" y="79.99" width="2.01" height="10.01" fill="#2F303B"/><rect x="100.68" y="69.96" width="2.01" height="20.04" fill="#403A3C"/><rect x="103.93" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="107.18" y="84.74" width="2.01" height="5.26" fill="#292D3A"/><rect x="110.43" y="13.20" width="2.01" height="76.80" fill="#CA8A48"/><rect x="113.68" y="30.27" width="2.01" height="59.73" fill="#9B6F44"/><rect x="116.92" y="38.19" width="2.01" height="51.81" fill="#866342"/><rect x="120.17" y="79.90" width="2.01" height="10.10" fill="#2F303B"/><rect x="123.42" y="76.82" width="2.01" height="13.18" fill="#34333B"/><rect x="126.67" y="87.12" width="2.01" height="2.88" fill="#272B3A"/><rect x="129.91" y="86.59" width="2.01" height="3.41" fill="#272C3A"/><rect x="133.16" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="136.41" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="139.66" y="86.68" width="2.01" height="3.32" fill="#272B3A"/><rect x="142.91" y="85.18" width="2.01" height="4.82" fill="#282C3A"/><rect x="146.15" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="149.40" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="152.65" y="85.27" width="2.01" height="4.73" fill="#282C3A"/><rect x="155.90" y="86.15" width="2.01" height="3.85" fill="#272C3A"/><rect x="159.15" y="13.02" width="2.01" height="76.98" fill="#CA8A48"/><rect x="162.39" y="11.44" width="2.01" height="78.56" fill="#CF8D48"/><rect x="165.64" y="8.98" width="2.01" height="81.02" fill="#D69149"/><rect x="168.89" y="9.33" width="2.01" height="80.67" fill="#D59049"/><rect x="172.14" y="44.00" width="2.01" height="46.00" fill="#785B41"/><rect x="175.38" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="178.63" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="181.88" y="87.21" width="2.01" height="2.79" fill="#262B3A"/><rect x="185.13" y="86.59" width="2.01" height="3.41" fill="#272C3A"/><rect x="188.38" y="86.77" width="2.01" height="3.23" fill="#272B3A"/><rect x="191.62" y="77.00" width="2.01" height="13.00" fill="#34333B"/><rect x="194.87" y="85.98" width="2.01" height="4.02" fill="#272C3A"/><rect x="198.12" y="87.21" width="2.01" height="2.79" fill="#262B3A"/><rect x="201.37" y="87.12" width="2.01" height="2.88" fill="#272B3A"/><rect x="204.62" y="87.12" width="2.01" height="2.88" fill="#272B3A"/><rect x="207.86" y="85.10" width="2.01" height="4.90" fill="#282C3A"/><rect x="211.11" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="214.36" y="84.57" width="2.01" height="5.43" fill="#292D3A"/><rect x="217.61" y="86.59" width="2.01" height="3.41" fill="#272C3A"/><rect x="220.85" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="224.10" y="83.42" width="2.01" height="6.58" fill="#2A2E3A"/><rect x="227.35" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="230.60" y="81.31" width="2.01" height="8.69" fill="#2D2F3B"/><rect x="233.85" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="237.09" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="240.34" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="243.59" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="246.84" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="250.09" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="253.33" y="86.42" width="2.01" height="3.58" fill="#272C3A"/><rect x="256.58" y="85.45" width="2.01" height="4.55" fill="#282C3A"/><rect x="259.83" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="263.08" y="86.06" width="2.01" height="3.94" fill="#272C3A"/><rect x="266.32" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="269.57" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="272.82" y="87.21" width="2.01" height="2.79" fill="#262B3A"/><rect x="276.07" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="279.32" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="282.56" y="79.73" width="2.01" height="10.27" fill="#2F303B"/><rect x="285.81" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="289.06" y="82.54" width="2.01" height="7.46" fill="#2B2E3A"/><rect x="292.31" y="85.62" width="2.01" height="4.38" fill="#282C3A"/><rect x="295.56" y="87.12" width="2.01" height="2.88" fill="#272B3A"/><rect x="298.80" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="302.05" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="305.30" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="308.55" y="86.94" width="2.01" height="3.06" fill="#272B3A"/><rect x="311.79" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="315.04" y="59.22" width="2.01" height="30.78" fill="#55463E"/><rect x="318.29" y="47.78" width="2.01" height="42.22" fill="#6F5540"/><rect x="321.54" y="84.04" width="2.01" height="5.96" fill="#2A2D3A"/><rect x="324.79" y="86.94" width="2.01" height="3.06" fill="#272B3A"/><rect x="328.03" y="83.34" width="2.01" height="6.66" fill="#2A2E3A"/><rect x="331.28" y="36.70" width="2.01" height="53.30" fill="#8A6542"/><rect x="334.53" y="41.98" width="2.01" height="48.02" fill="#7D5D41"/><rect x="337.78" y="85.54" width="2.01" height="4.46" fill="#282C3A"/><rect x="341.03" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="344.27" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="347.52" y="68.11" width="2.01" height="21.89" fill="#433C3C"/><rect x="350.77" y="77.70" width="2.01" height="12.30" fill="#32323B"/><rect x="354.02" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="357.26" y="83.16" width="2.01" height="6.84" fill="#2B2E3A"/><rect x="360.51" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="363.76" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="367.01" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="370.26" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="373.50" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="376.75" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="380.00" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="383.25" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="386.50" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="389.74" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="392.99" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="396.24" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="399.49" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="402.74" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="405.98" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="409.23" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="412.48" y="44.53" width="2.01" height="45.47" fill="#775A41"/><rect x="415.73" y="66.44" width="2.01" height="23.56" fill="#463E3D"/><rect x="418.97" y="54.38" width="2.01" height="35.62" fill="#604C3F"/><rect x="422.22" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="425.47" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="428.72" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="431.97" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="435.21" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="438.46" y="37.49" width="2.01" height="52.51" fill="#886442"/><rect x="441.71" y="69.52" width="2.01" height="20.48" fill="#413A3C"/><rect x="444.96" y="23.50" width="2.01" height="66.50" fill="#AD7945"/><rect x="448.21" y="65.21" width="2.01" height="24.79" fill="#493F3D"/><rect x="451.45" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="454.70" y="86.94" width="2.01" height="3.06" fill="#272B3A"/><rect x="457.95" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="461.20" y="84.39" width="2.01" height="5.61" fill="#292D3A"/><rect x="464.44" y="86.77" width="2.01" height="3.23" fill="#272B3A"/><rect x="467.69" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="470.94" y="34.76" width="2.01" height="55.24" fill="#8F6843"/><rect x="474.19" y="86.59" width="2.01" height="3.41" fill="#272C3A"/><rect x="477.44" y="86.50" width="2.01" height="3.50" fill="#272C3A"/><rect x="480.68" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="483.93" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="487.18" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="490.43" y="64.86" width="2.01" height="25.14" fill="#4A403D"/><rect x="493.68" y="0.53" width="2.01" height="89.47" fill="#EE9F4B"/><rect x="496.92" y="4.58" width="2.01" height="85.42" fill="#E2984A"/><rect x="500.17" y="25.70" width="2.01" height="64.30" fill="#A77645"/><rect x="503.42" y="44.62" width="2.01" height="45.38" fill="#775A41"/><rect x="506.67" y="75.33" width="2.01" height="14.67" fill="#36343B"/><rect x="509.91" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="513.16" y="38.72" width="2.01" height="51.28" fill="#856242"/><rect x="516.41" y="69.08" width="2.01" height="20.92" fill="#413B3C"/><rect x="519.66" y="55.70" width="2.01" height="34.30" fill="#5D4B3F"/><rect x="522.91" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="526.15" y="83.07" width="2.01" height="6.93" fill="#2B2E3A"/><rect x="529.40" y="76.38" width="2.01" height="13.62" fill="#35333B"/><rect x="532.65" y="69.96" width="2.01" height="20.04" fill="#403A3C"/><rect x="535.90" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="539.15" y="85.01" width="2.01" height="4.99" fill="#282C3A"/><rect x="542.39" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="545.64" y="87.21" width="2.01" height="2.79" fill="#262B3A"/><rect x="548.89" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="552.14" y="86.50" width="2.01" height="3.50" fill="#272C3A"/><rect x="555.38" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="558.63" y="84.74" width="2.01" height="5.26" fill="#292D3A"/><rect x="561.88" y="75.77" width="2.01" height="14.23" fill="#36343B"/><rect x="565.13" y="80.78" width="2.01" height="9.22" fill="#2E303B"/><rect x="568.38" y="36.52" width="2.01" height="53.48" fill="#8B6542"/><rect x="571.62" y="26.31" width="2.01" height="63.69" fill="#A57545"/><rect x="574.87" y="63.01" width="2.01" height="26.99" fill="#4D423D"/><rect x="578.12" y="9.24" width="2.01" height="80.76" fill="#D59049"/><rect x="581.37" y="9.77" width="2.01" height="80.23" fill="#D38F49"/><rect x="584.62" y="67.67" width="2.01" height="22.33" fill="#443C3D"/><rect x="587.86" y="69.52" width="2.01" height="20.48" fill="#413A3C"/><rect x="591.11" y="33.79" width="2.01" height="56.21" fill="#926943"/><rect x="594.36" y="9.06" width="2.01" height="80.94" fill="#D59149"/><rect x="597.61" y="40.04" width="2.01" height="49.96" fill="#826042"/><rect x="600.85" y="64.59" width="2.01" height="25.41" fill="#4A403D"/><rect x="604.10" y="84.92" width="2.01" height="5.08" fill="#292C3A"/><rect x="607.35" y="85.89" width="2.01" height="4.11" fill="#282C3A"/><rect x="610.60" y="83.42" width="2.01" height="6.58" fill="#2A2E3A"/><rect x="613.85" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="617.09" y="86.94" width="2.01" height="3.06" fill="#272B3A"/><rect x="620.34" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="623.59" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="626.84" y="87.12" width="2.01" height="2.88" fill="#272B3A"/><rect x="630.09" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="633.33" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="636.58" y="86.77" width="2.01" height="3.23" fill="#272B3A"/><rect x="639.83" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="643.08" y="87.30" width="2.01" height="2.70" fill="#262B3A"/><rect x="646.32" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="649.57" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="652.82" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="656.07" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="659.32" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="662.56" y="85.89" width="2.01" height="4.11" fill="#282C3A"/><rect x="665.81" y="57.46" width="2.01" height="32.54" fill="#59493E"/><rect x="669.06" y="86.15" width="2.01" height="3.85" fill="#272C3A"/><rect x="672.31" y="87.21" width="2.01" height="2.79" fill="#262B3A"/><rect x="675.56" y="85.45" width="2.01" height="4.55" fill="#282C3A"/><rect x="678.80" y="79.11" width="2.01" height="10.89" fill="#30313B"/><rect x="682.05" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="685.30" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="688.55" y="54.82" width="2.01" height="35.18" fill="#5F4C3F"/><rect x="691.79" y="17.86" width="2.01" height="72.14" fill="#BC8247"/><rect x="695.04" y="77.53" width="2.01" height="12.47" fill="#33323B"/><rect x="698.29" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="701.54" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="704.79" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="708.03" y="87.56" width="2.01" height="2.44" fill="#262B3A"/><rect x="711.28" y="81.84" width="2.01" height="8.16" fill="#2C2F3B"/><rect x="714.53" y="86.59" width="2.01" height="3.41" fill="#272C3A"/><rect x="717.78" y="87.47" width="2.01" height="2.53" fill="#262B3A"/><rect x="721.03" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="724.27" y="86.77" width="2.01" height="3.23" fill="#272B3A"/><rect x="727.52" y="82.72" width="2.01" height="7.28" fill="#2B2E3A"/><rect x="730.77" y="78.23" width="2.01" height="11.77" fill="#32323B"/><rect x="734.02" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="737.26" y="80.61" width="2.01" height="9.39" fill="#2E303B"/><rect x="740.51" y="87.03" width="2.01" height="2.97" fill="#272B3A"/><rect x="743.76" y="86.86" width="2.01" height="3.14" fill="#272B3A"/><rect x="747.01" y="87.38" width="2.01" height="2.62" fill="#262B3A"/><rect x="750.26" y="87.21" width="2.01" height="2.79" fill="#262B3A"/><rect x="753.50" y="27.98" width="2.01" height="62.02" fill="#A17244"/><rect x="756.75" y="52.89" width="2.01" height="37.11" fill="#634E3F"/><text x="19.5" y="105" text-anchor="middle" class="lab">2008</text><text x="175.4" y="105" text-anchor="middle" class="lab">2012</text><text x="331.3" y="105" text-anchor="middle" class="lab">2016</text><text x="487.2" y="105" text-anchor="middle" class="lab">2020</text><text x="643.1" y="105" text-anchor="middle" class="lab">2024</text></svg><div class="eb cap">P(TURBULENT) · SPY · ONE BAR PER MONTH, 2007–2026</div></div>
+</section><section class="toc"><div class="eb">CONTENTS</div><ol><li><span class="tn">—</span><span class="tt">Abstract</span></li><li><span class="tn">01</span><span class="tt">Introduction</span><div class="ts">Motivation · Problem statement · Objectives · Contributions · Structure of this report</div></li><li><span class="tn">02</span><span class="tt">Reconciliation and the trader</span><div class="ts">What Binance sends · System design challenges · Fetching a consistent book · How the system reconciles · The same pattern on other exchanges · The trader: trust the exchange, not memory</div></li><li><span class="tn">03</span><span class="tt">Data pipeline</span><div class="ts">Architecture · Why Spark, not Flink · Bronze, silver, gold · Storage layout · Deployment on Azure · Operational evidence</div></li><li><span class="tn">04</span><span class="tt">Regime-detection methods</span><div class="ts">Data · Evaluation harness · Hidden Markov model · Wasserstein k-means · Research direction: KV bounds</div></li><li><span class="tn">05</span><span class="tt">Results</span><div class="ts">Synthetic sanity checks · Out-of-sample forecasts · Discussion</div></li><li><span class="tn">06</span><span class="tt">Live observatory</span><div class="ts">The regime observatory · Case study: the 3 December 2026 BTC sell-off</div></li><li><span class="tn">07</span><span class="tt">Limitations and future work</span><div class="ts">Limitations · Future work</div></li><li><span class="tn">08</span><span class="tt">Conclusion</span></li><li><span class="tn">—</span><span class="tt">References</span></li><li><span class="tn">—</span><span class="tt">Reproducibility</span></li></ol></section><section class="chapter"><header class="ch"><div class="eb">ABSTRACT</div><h2>Abstract</h2></header>
+<p>This project asks whether market regimes, persistent calm and turbulent states, can be detected causally, and whether knowing the regime improves a forecast beyond what the options market already prices. Three components were built in parallel. First, a paper-trading bot whose core property is reconciliation: it treats the exchange, not its own memory, as the source of truth. Second, a data pipeline that captures the Binance order book live, stores it untouched in a bronze layer, and refines it into silver and gold tables with Spark; it ran on an Azure VM under Prometheus monitoring. Third, two regime-detection methods, a hidden Markov model and Wasserstein k-means, each first validated on synthetic data and then tested out of sample against a HAR + VIX baseline for next-month SPY volatility.</p>
+<p>Both methods describe real structure: the HMM detects planted crises with AUC 0.97, and Wasserstein clustering recovers planted regimes three times better than clustering on moments. Neither adds significant forecasting power once VIX is included; the changes in out-of-sample R² range from −0.012 to +0.005. The methods also run live in a regime observatory, and a case study of the 3 December 2026 BTC sell-off shows that early alarms are cheap when a detector is noisy. The current research direction, KV bounds, aims at learned regime embeddings by treating masked modelling of a time series as context compaction, an idea imported from language models; a first test in natural language reached an AUROC of 0.67.</p>
+<div class="stats"><div><div class="sv">6.97M</div><div class="sl">order-book frames stored</div></div><div><div class="sv">99.79%</div><div class="sl">ingestor uptime while running</div></div><div><div class="sv">0</div><div class="sl">sequence gaps detected</div></div><div><div class="sv">+0.005</div><div class="sl">best ΔR² over HAR + VIX</div></div></div>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 01</div><div class="bignum">01</div><h2>Introduction</h2></header>
+<h3><span class="hn">1.1</span>Motivation</h3>
+<p>Financial markets do not behave the same way all the time. Volatility clusters: long calm stretches alternate with shorter turbulent ones, and a trading rule tuned in one regime behaves differently in the other. A system that could recognise the current regime, using only information available at that moment, could in principle adapt its behaviour. The open question is whether such a regime signal carries information the market has not already priced, most obviously through the VIX volatility index.</p>
+<p>Answering that question needs more than a model. It needs trustworthy data and a trustworthy way to act on it. A model trained on a corrupted order book, or a bot that loses track of what it holds after a crash, makes any conclusion about regimes unreliable. The project therefore developed the infrastructure alongside the research.</p>
+<h3><span class="hn">1.2</span>Problem statement</h3>
+<p>Detect the current market regime causally, and measure whether the regime adds forecasting power beyond a strong baseline (HAR realized volatility plus VIX). Build the supporting systems so that market data can be captured, replayed and acted on with verifiable correctness.</p>
+<h3><span class="hn">1.3</span>Objectives</h3>
+<ol>
+<li>Build a trading bot whose state always reconciles with the exchange, so that crashes, retries and partial failures cannot leave it holding something it did not intend.</li>
+<li>Build a data pipeline that captures the full Binance order book continuously, keeps the raw record untouched, and can rebuild every derived table by replaying it.</li>
+<li>Implement regime-detection methods, validate each on synthetic data with known regimes, and test each out of sample against the same baseline.</li>
+<li>Lay the groundwork for learned regime embeddings.</li>
+<li>Run the methods live on exchange data, with no look-ahead, so their behaviour in real events can be inspected.</li>
+</ol>
+<h3><span class="hn">1.4</span>Contributions</h3>
+<ul>
+<li>A reconciliation design shared by the trader and the pipeline's ingestor: snapshot plus sequenced deltas, explicit gap detection, and re-anchoring on any break.</li>
+<li>A medallion (bronze, silver, gold) lakehouse on PySpark, deployed to Azure by a single <code>git push</code>, with Prometheus evidence of continuous operation.</li>
+<li>A common evaluation harness and two falsification experiments, an HMM and Wasserstein k-means, with every fitting and testing step documented.</li>
+<li>KV bounds: a proposal, new to the time-series domain as far as we know, to learn regime embeddings by treating masked-span modelling as context compaction, with a first test in natural language.</li>
+<li>A live regime observatory that runs the same methods on Binance bars and replays any past moment without hindsight.</li>
+</ul>
+<h3><span class="hn">1.5</span>Structure of this report</h3>
+<p>Section 2 covers order-book reconciliation and the trader. Section 3 describes the data pipeline. Section 4 presents the data, the evaluation harness, the two regime-detection methods and the KV-bounds research direction, and Section 5 the results. Section 6 covers the live observatory and a case study. Section 7 discusses limitations and future work, and Section 8 concludes.</p>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 02</div><div class="bignum">02</div><h2>Reconciliation and the trader</h2></header>
+<p>An order book can only be trusted if every change since a known state has been applied, in order, with none missing. This section describes what the exchange provides, why keeping a correct book is hard, and how both the pipeline's ingestor and the trading bot reconcile their state against the exchange.</p>
+<h3><span class="hn">2.1</span>What Binance sends</h3>
+<p>Binance publishes the book through two channels. Over WebSocket, a diff arrives every 100 ms listing only the price levels that changed, with absolute quantities; a quantity of zero removes the level. Each diff carries a range of update IDs, <code>U</code> (first) to <code>u</code> (final). A real frame from our lake, prices shortened:</p>
+<pre><code>{
+  &quot;e&quot;: &quot;depthUpdate&quot;,
+  &quot;E&quot;: 1796826359614,
+  &quot;s&quot;: &quot;BTCUSDT&quot;,
+  &quot;U&quot;: 104978293192,
+  &quot;u&quot;: 104978293228,
+  &quot;b&quot;: [[&quot;49515.04&quot;, &quot;1.45626&quot;], [&quot;44563.00&quot;, &quot;0.00000&quot;]],
+  &quot;a&quot;: [[&quot;49515.05&quot;, &quot;0.82038&quot;]]
+}
+</code></pre>
+<p>Over REST, a snapshot of the whole book (up to 5,000 levels per side) can be requested; it is stamped with a single ID, <code>lastUpdateId</code> (for example 104978331166). Diffs carry changes; the snapshot carries state. Everything rests on lining the two up.</p>
+<h3><span class="hn">2.2</span>System design challenges</h3>
+<table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes, not state</td>
+<td>A diff is meaningless without the book it applies to, so every book must start from a snapshot.</td>
+</tr>
+<tr>
+<td>Two channels race</td>
+<td>The snapshot arrives by REST and the diffs by WebSocket; neither knows when the other was taken.</td>
+</tr>
+<tr>
+<td>Order is everything</td>
+<td>Skipping or reordering one diff makes the book silently wrong from then on.</td>
+</tr>
+<tr>
+<td>Connections drop</td>
+<td>Networks fail, and Binance closes every connection after 24 h; each reconnect is a possible hole.</td>
+</tr>
+<tr>
+<td>Snapshots are costly</td>
+<td>A 5,000-level snapshot costs 250 request weight, so it cannot be refetched on every doubt.</td>
+</tr>
+<tr>
+<td>Numbers must be exact</td>
+<td>Prices arrive as decimal strings; floating point would drift a book apart over millions of updates.</td>
+</tr>
+</tbody>
+</table>
+<p>The first three are correctness problems; the last three are operational.</p>
+<h3><span class="hn">2.3</span>Fetching a consistent book</h3>
+<p>The synchronisation procedure, following the exchange's documentation:</p>
+<ol>
+<li>Open the WebSocket stream and buffer the diffs before requesting anything else.</li>
+<li>Request a REST snapshot; call its <code>lastUpdateId</code> L.</li>
+<li>Drop every buffered diff with <code>u</code> ≤ L: the snapshot already contains it.</li>
+<li>The first diff applied must satisfy <code>U</code> ≤ L + 1 ≤ <code>u</code>, so it bridges the snapshot exactly.</li>
+<li>Every subsequent diff must satisfy <code>U</code> = previous <code>u</code> + 1: no hole, no overlap.</li>
+<li>If the chain ever breaks, the book is invalid: discard it, take a fresh snapshot and start again.</li>
+</ol>
+<figure class="svg"><svg viewBox="0 0 760 236" class="dia"><line x1="40" y1="150" x2="720" y2="150" stroke="#4A5064"/><text x="720" y="190" text-anchor="end" class="lab">UPDATE ID →</text><rect x="60" y="164" width="80" height="34" fill="none" stroke="#4A5064" stroke-dasharray="3 3"/><rect x="150" y="164" width="80" height="34" fill="none" stroke="#4A5064" stroke-dasharray="3 3"/><rect x="240" y="92" width="80" height="44" fill="#F0A04B"/><rect x="330" y="92" width="80" height="44" fill="#4FC3C7"/><rect x="420" y="92" width="80" height="44" fill="#4FC3C7"/><rect x="554" y="92" width="80" height="44" fill="none" stroke="#E5534B" stroke-width="1.4"/><text x="60" y="218" class="lab">DROPPED · u ≤ L</text><line x1="274" y1="56" x2="274" y2="156" stroke="#ECEEF3" stroke-width="1.5"/><text x="274" y="46" text-anchor="middle" class="lab" fill="#ECEEF3">SNAPSHOT · lastUpdateId = L</text><text x="280.0" y="178" text-anchor="middle" class="lab" fill="#F0A04B">U ≤ L+1 ≤ u</text><text x="415.0" y="178" text-anchor="middle" class="lab" fill="#4FC3C7">U = PREV u + 1</text><rect x="500" y="146" width="54" height="8" fill="#E5534B"/><text x="594.0" y="178" text-anchor="middle" class="lab" fill="#E5534B">GAP → RESYNC</text></svg><figcaption><span>FIG. 01</span>The synchronisation rule on the update-ID axis. Grey diffs are already inside the snapshot and are dropped; the amber diff bridges L+1; teal diffs chain without holes; a hole (red) invalidates the book and forces a resync.</figcaption></figure>
+<p>Buffering before the snapshot guarantees that the buffer overlaps the snapshot, so step 4 can always succeed.</p>
+<h3><span class="hn">2.4</span>How the system reconciles</h3>
+<p>The procedure is split across the pipeline so that capture never depends on processing.</p>
+<ul>
+<li><strong>Ingestor (live, always on).</strong> Stores every frame untouched and reads only <code>U</code> and <code>u</code>. On a gap (<code>U</code> ≠ previous <code>u</code> + 1) it requests a snapshot at once, and it also takes a snapshot every 10 minutes as a fresh anchor.</li>
+<li><strong>Silver (batch).</strong> Drops duplicate diffs on (symbol, <code>U</code>, <code>u</code>), flags every gap with <code>is_gap</code>, assigns a <code>segment_id</code> to each gap-free stretch, and pins each snapshot to the segment it bridges.</li>
+<li><strong>Gold (batch).</strong> Rebuilds each segment from its own anchor and emits the best bid and ask every second in exact decimals. A crossed book (bid ≥ ask) is flagged as evidence that reconciliation failed.</li>
+</ul>
+<blockquote>
+<p>Gaps are data, not secrets. Nothing is silently filled; every hole is recorded, and the book restarts from a snapshot that provably bridges it.</p>
+</blockquote>
+<h3><span class="hn">2.5</span>The same pattern on other exchanges</h3>
+<table>
+<thead>
+<tr>
+<th>Exchange</th>
+<th>Snapshot</th>
+<th>Sequencing</th>
+<th>Integrity check</th>
+<th>On a break</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binance</td>
+<td>REST, <code>lastUpdateId</code></td>
+<td>next <code>U</code> = previous <code>u</code> + 1</td>
+<td>ID continuity</td>
+<td>new snapshot</td>
+</tr>
+<tr>
+<td>OKX</td>
+<td>first WebSocket message</td>
+<td><code>prevSeqId</code> = previous <code>seqId</code></td>
+<td>CRC32 of top levels</td>
+<td>resubscribe</td>
+</tr>
+<tr>
+<td>Bybit</td>
+<td>snapshot on subscribe</td>
+<td>update ID <code>u</code> increases by 1</td>
+<td>ID continuity</td>
+<td>new snapshot</td>
+</tr>
+<tr>
+<td>Kraken</td>
+<td>snapshot on subscribe</td>
+<td>ordered updates</td>
+<td>CRC32 of top 10</td>
+<td>resubscribe</td>
+</tr>
+</tbody>
+</table>
+<p>Snapshot, sequenced deltas and gap detection are the common shape of exchange book feeds, so the ingestor's contract (store raw, detect, re-anchor) carries over and only the field names change.</p>
+<h3><span class="hn">2.6</span>The trader: trust the exchange, not memory</h3>
+<p>The trading bot applies the same principle to its own state. Each hourly cycle runs closed bars → strategy → orders → guards → exchange → verify. The strategy is a moving-average crossover on BTC/USDT 1-hour bars (fast 10, slow 100), run on the Binance testnet.</p>
+<ul>
+<li><strong>Orders from the real balance.</strong> Every cycle reads balances from the exchange and computes orders from the gap between the actual and target holdings, so after a crash whatever already happened is simply accounted for.</li>
+<li><strong>Once per bar.</strong> The bar a decision was made on is saved; running the same cycle twice does nothing the second time.</li>
+<li><strong>Deterministic order IDs.</strong> Client order IDs are derived from strategy, bar time and asset, so a retried order is recognised rather than duplicated.</li>
+<li><strong>Verify, or halt.</strong> After trading, holdings are checked against the target. If they are off by more than 2% of equity (or twice the exchange minimum, if larger), the bot halts until a human clears it.</li>
+</ul>
+<p>Pre-trade guards cap a single order at 50 USDT and a position at 100 USDT, halt on a 10% drawdown from the high-water mark, and refuse signals from bars older than 130 minutes. The behaviour is covered by 25 tests against a fake exchange.</p>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 03</div><div class="bignum">03</div><h2>Data pipeline</h2></header>
+<p>The pipeline captures the full Binance spot order book for BTCUSDT and ETHUSDT live, and refines it on a schedule into tables that can always be rebuilt from the raw record. It was developed spec-first: a constitution of rules, seven component specs and six architecture decision records (ADRs).</p>
+<h3><span class="hn">3.1</span>Architecture</h3>
+<p>The system has two halves joined by a file contract. Capture must be live, so a small Python ingestor runs continuously and only writes files. Refinement can catch up, so PySpark jobs run every 15 minutes. Metrics from the ingestor and from each job run flow to Prometheus (job results through a Pushgateway) and are shown in Grafana.</p>
+<figure class="svg"><svg viewBox="0 0 760 520" class="dia"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A90A2"/></marker></defs>
+<rect x="208" y="40" width="528" height="128" rx="8" fill="none" stroke="#232836"/><text x="224" y="62" text-anchor="start" class="lab">CAPTURE · LIVE, ALWAYS ON</text>
+<rect x="24" y="208" width="712" height="120" rx="8" fill="none" stroke="#232836"/><text x="720" y="230" text-anchor="end" class="lab">REFINE · PYSPARK EVERY 15 MIN</text>
+<rect x="24" y="368" width="712" height="120" rx="8" fill="none" stroke="#232836"/><text x="40" y="390" text-anchor="start" class="lab">MONITOR</text>
+<path d="M184 116H232" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/><path d="M452 116H500" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/><path d="M610 152V188H140V240" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/>
+<path d="M240 276H280" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/><path d="M480 276H520" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/><path d="M140 328V400" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)" stroke-dasharray="3 4"/>
+<path d="M240 436H280" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/><path d="M480 436H520" stroke="#8A90A2" stroke-width="1" fill="none" marker-end="url(#ar)"/>
+<text x="380" y="181" text-anchor="middle" class="q">batch load, then delete from landing</text>
+<text x="150" y="358" class="q">job results</text>
+<rect x="24" y="80" width="160" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="104.0" y="106" text-anchor="middle" class="n">Binance</text><text x="104.0" y="125" text-anchor="middle" class="q">WS diffs, 100 ms</text><text x="104.0" y="141" text-anchor="middle" class="q">REST snapshots</text>
+<rect x="232" y="80" width="220" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="342.0" y="106" text-anchor="middle" class="n">Ingestor</text><text x="342.0" y="125" text-anchor="middle" class="q">stores every frame untouched</text><text x="342.0" y="141" text-anchor="middle" class="q">snapshot on gap, every 10 min</text>
+<rect x="500" y="80" width="220" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="610.0" y="106" text-anchor="middle" class="n">Landing</text><text x="610.0" y="125" text-anchor="middle" class="q">one .jsonl.gz per minute</text><text x="610.0" y="141" text-anchor="middle" class="q">written .part, then renamed</text>
+<rect x="40" y="240" width="200" height="72" rx="6" fill="rgba(240,160,75,0.08)" stroke="#F0A04B" stroke-width="1.6"/><text x="140.0" y="266" text-anchor="middle" class="n">Bronze</text><text x="140.0" y="285" text-anchor="middle" class="q">raw envelopes, append-only</text><text x="140.0" y="301" text-anchor="middle" class="q">ground truth, never edited</text>
+<rect x="280" y="240" width="200" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="380.0" y="266" text-anchor="middle" class="n">Silver</text><text x="380.0" y="285" text-anchor="middle" class="q">typed, deduplicated</text><text x="380.0" y="301" text-anchor="middle" class="q">is_gap and segment_id</text>
+<rect x="520" y="240" width="200" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="620.0" y="266" text-anchor="middle" class="n">Gold</text><text x="620.0" y="285" text-anchor="middle" class="q">top of book every second</text><text x="620.0" y="301" text-anchor="middle" class="q">spread, crossed-book flag</text>
+<rect x="40" y="400" width="200" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="140.0" y="426" text-anchor="middle" class="n">Pushgateway</text><text x="140.0" y="445" text-anchor="middle" class="q">receives each job's result</text>
+<rect x="280" y="400" width="200" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="380.0" y="426" text-anchor="middle" class="n">Prometheus</text><text x="380.0" y="445" text-anchor="middle" class="q">also scrapes the ingestor</text><text x="380.0" y="461" text-anchor="middle" class="q">keeps 30 days of metrics</text>
+<rect x="520" y="400" width="200" height="72" rx="6" fill="none" stroke="#4A5064" stroke-width="1"/><text x="620.0" y="426" text-anchor="middle" class="n">Grafana</text><text x="620.0" y="445" text-anchor="middle" class="q">dashboard on port 3000</text>
+</svg><figcaption><span>FIG. 02</span>Pipeline architecture. Capture runs live; refinement catches up every 15 minutes. Bronze is the only layer never rewritten, so every table below it can be rebuilt by replaying it.</figcaption></figure>
+<h3><span class="hn">3.2</span>Why Spark, not Flink</h3>
+<p>Flink is the textbook choice for stream processing, offering true per-event streaming with managed state and lower latency. This project's need is different: capture now, refine later. Spark was chosen (ADR-0001, ADR-0002) because:</p>
+<ul>
+<li>replaying history is just a batch job over bronze;</li>
+<li>PySpark is a first-class Python API, matching the rest of the project;</li>
+<li>the lakehouse formats (Parquet, Delta) are native to it;</li>
+<li>on Azure, managed Flink is no longer available since HDInsight on AKS was retired.</li>
+</ul>
+<p>The trade-off accepted is that rebuilding the book, which is sequential and stateful, runs as a grouped pandas function (<code>applyInPandas</code>) per (symbol, segment) rather than as event streaming. The ingestor stays outside Spark entirely, so capture never waits on processing.</p>
+<h3><span class="hn">3.3</span>Bronze, silver, gold</h3>
+<p>The pipeline follows the Databricks medallion pattern. The reason is specific to market data: an order book that was not captured live cannot be downloaded again.</p>
+<blockquote>
+<p>Raw is the only truth we can replay. Fixing a bug means changing code and replaying from bronze, never patching data by hand.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Role</th>
+<th>Contents and rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bronze</td>
+<td>Ground truth</td>
+<td>Append-only; payload stored byte-for-byte as a string inside an envelope (<code>schema_version</code>, <code>kind</code>, <code>ingest_ts</code>, <code>run_id</code>, <code>conn_id</code>, <code>conn_seq</code>, <code>symbol</code>, <code>http_status</code>, <code>payload</code>); partitioned by hour</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td>Clean and checked</td>
+<td>Typed (prices as <code>DECIMAL(38,18)</code>); duplicates dropped; <code>is_gap</code> and <code>segment_id</code> on every diff; snapshots linked to their segment</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>Ready to use</td>
+<td>Best bid and ask with sizes every second, spread in basis points, crossed-book flag</td>
+</tr>
+</tbody>
+</table>
+<h3><span class="hn">3.4</span>Storage layout</h3>
+<pre><code>data/
+├─ landing/binance_spot/
+│    date=2026-12-09/
+│      1426_21384f9c.jsonl.gz
+├─ bronze/depth/
+│    hour=2026-12-09T14/  *.parquet
+├─ silver/diffs/          *.parquet
+├─ silver/snapshots/      *.parquet
+└─ gold/top_of_book_1s/   *.parquet
+</code></pre>
+<ul>
+<li><strong>Landing.</strong> One gzip file per minute, named by minute and run ID. Files are written as <code>.part</code> and renamed when complete, so a reader never sees half a file.</li>
+<li><strong>Bronze.</strong> Loads whatever is in landing, then deletes it: what is still in landing is what is new, so no streaming checkpoint is needed.</li>
+<li><strong>Silver and gold.</strong> Plain Parquet, rewritten each run (ADR-0006). Delta Lake is deferred until two jobs share a table.</li>
+<li><strong>Retention.</strong> In storage-saving mode a rolling window keeps the disk from filling (ADR-0005); on cloud storage everything would be kept.</li>
+</ul>
+<h3><span class="hn">3.5</span>Deployment on Azure</h3>
+<p>Deployment is deliberately minimal: <code>git push</code> to <code>main</code> triggers a GitHub Actions workflow, which rsyncs the repository to the VM (leaving <code>data/</code> untouched) and runs <code>docker compose up</code>, restarting only changed services. The VM is an Ubuntu B2s (2 vCPU, 4 GB) in Central India: Binance blocks US IP addresses and the Azure for Students subscription restricts regions (ADR-0004), and Spark needs about 2 GB of memory. One script creates the VM, and cloud-init installs Docker on first boot.</p>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ingestor</code></td>
+<td>captures the book, exposes metrics</td>
+</tr>
+<tr>
+<td><code>lakehouse</code></td>
+<td>runs bronze → silver → gold every 15 minutes</td>
+</tr>
+<tr>
+<td><code>pushgateway</code></td>
+<td>receives each job's result</td>
+</tr>
+<tr>
+<td><code>prometheus</code></td>
+<td>stores metrics for 30 days</td>
+</tr>
+<tr>
+<td><code>grafana</code></td>
+<td>dashboard on port 3000</td>
+</tr>
+</tbody>
+</table>
+<h3><span class="hn">3.6</span>Operational evidence</h3>
+<p>Prometheus has scraped the ingestor since 30 November 2026. Over the 9 days to 9 December it recorded 6.97 million order-book frames stored, 99.79% ingestor uptime while the stack was running, and zero sequence gaps. When Binance dropped the WebSocket on 30 November, the ingestor reconnected 1.25 seconds later and resynced from fresh snapshots.</p>
+<figure class="img"><img src="file:///home/kronos/ssir/presentation/build/img/grafana_full.png"><figcaption><span>FIG. 03</span>The Grafana dashboard over the whole run, 30 November to 9 December 2026: uptime, throughput, gaps, pipeline runs and lake size.</figcaption></figure>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 04</div><div class="bignum">04</div><h2>Regime-detection methods</h2></header>
+<p>Two regime models were implemented and tested in full: a hidden Markov model and Wasserstein k-means. Each was first required to recover regimes planted in synthetic data, then tested out of sample on real data in the same harness. A third line of work, KV bounds, is the current research direction towards learned regime embeddings (Section 4.5).</p>
+<h3><span class="hn">4.1</span>Data</h3>
+<p>Daily closing prices, adjusted for splits and dividends, were downloaded from Yahoo Finance for seven series from 11 April 2007 to 1 December 2026: 4,943 trading days on which every series has a price. The sample starts in April 2007 because HYG only begins trading then.</p>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>What it is</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPY</td>
+<td>S&amp;P 500 ETF</td>
+<td>the returns every method sees, and the target</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td>Cboe implied 30-day S&amp;P 500 volatility</td>
+<td>the baseline</td>
+</tr>
+<tr>
+<td>TLT, HYG</td>
+<td>long Treasuries; high-yield credit</td>
+<td>the synthetic market</td>
+</tr>
+<tr>
+<td>QQQ, GLD, UUP</td>
+<td>Nasdaq-100; gold; US dollar</td>
+<td>the synthetic market</td>
+</tr>
+</tbody>
+</table>
+<p>The real-data experiments use only SPY and VIX. One feature table (<code>ssir/features.py</code>) is shared by every experiment, and every column is computed from data up to day <em>t</em> only, except the target.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Definition</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>r</em></td>
+<td>SPY daily log return, ln(<em>P</em>ₜ / <em>P</em>ₜ₋₁)</td>
+<td>input to both methods</td>
+</tr>
+<tr>
+<td>lrv_5, lrv_22, lrv_66</td>
+<td>log annualised realized volatility of <em>r</em> over the last 5, 22 and 66 days</td>
+<td>HAR baseline</td>
+</tr>
+<tr>
+<td>lvix</td>
+<td>log VIX close</td>
+<td>baseline</td>
+</tr>
+<tr>
+<td><em>y</em></td>
+<td>log annualised realized volatility of <em>r</em> over the <strong>next</strong> 21 days</td>
+<td>target</td>
+</tr>
+</tbody>
+</table>
+<p>After the longest look-back is filled, the table runs from 16 July 2007, 4,877 rows. The synthetic market (<code>data.synthetic_market</code>) generates 5,000 days for the same seven series from four planted regimes with known labels: calm bull, choppy, crisis and inflation. The regimes differ in drift, volatility and stock–bond correlation, and switch by a sticky Markov chain.</p>
+<h3><span class="hn">4.2</span>Evaluation harness</h3>
+<ul>
+<li><strong>Target.</strong> Log realized volatility of SPY over the next 21 trading days. Volatility is forecastable, so if regime information is useful it should show up here first.</li>
+<li><strong>Baseline.</strong> HAR (Corsi, 2009): the target regressed on realized volatility over the past week, month and quarter, plus log VIX. HAR is the standard backward-looking volatility forecast; VIX is the options market's forward-looking one.</li>
+<li><strong>Split.</strong> Ordinary least squares fitted on 13 August 2008 to 1 December 2015 (1,839 days) and scored on 4 January 2016 to 30 October 2026 (2,723 days). The last 21 training days are purged, because their targets reach into the test period.</li>
+<li><strong>Scoring.</strong> Out-of-sample R², measured against an expanding historical-mean forecast. Differences between models are tested with the Diebold–Mariano test using Newey–West standard errors, and corrected for multiple testing.</li>
+<li><strong>Sanity first.</strong> Each method must recover the regimes planted in synthetic data before it is allowed onto real data.</li>
+</ul>
+<p>The regression is</p>
+<div class="eq"><math display="block"><mi>log</mi><mo>&#8289;</mo><msub><mi>RV</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn><mo>:</mo><mi>t</mi><mo>+</mo><mn>21</mn></mrow></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mi>d</mi></msub><mi>log</mi><mo>&#8289;</mo><msubsup><mi>RV</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><msub><mi>β</mi><mi>w</mi></msub><mi>log</mi><mo>&#8289;</mo><msubsup><mi>RV</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mn>21</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><msub><mi>β</mi><mi>m</mi></msub><mi>log</mi><mo>&#8289;</mo><msubsup><mi>RV</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mn>63</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><mi>γ</mi><mi>log</mi><mo>&#8289;</mo><msub><mi>VIX</mi><mi>t</mi></msub><mo>+</mo><msup><mi>θ</mi><mo>⊤</mo></msup><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></math><span class="eqn">(1)</span></div>
+<p>where <em>x</em> is the candidate method's output (absent in the baseline). HAR alone reaches an out-of-sample R² of 0.335; adding VIX lifts it to 0.477. Every method has the same two-stage shape: build a regime signal from returns, then add it to this regression and ask whether the out-of-sample R² improves. The baseline is deliberately strong: a regime signal only counts if it carries information that past volatility and the option price do not.</p>
+<h3><span class="hn">4.3</span>Hidden Markov model</h3>
+<p><strong>Why.</strong> The Markov-switching model (Hamilton, 1989) is the textbook definition of a regime: the market is in one of a few hidden states, each with its own return distribution, and switches between them with fixed probabilities. Unlike a rolling volatility window, it has persistence built in, so one large day does not flip it, and it reports a probability rather than a hard label. It is the baseline any more elaborate regime method has to beat.</p>
+<p><strong>Model.</strong> Two hidden states, each a normal distribution of daily returns, and a 2 × 2 transition matrix <em>A</em> giving the probability of moving from today's state to tomorrow's. The expected stay in state <em>i</em> is 1 / (1 − <em>A</em>ᵢᵢ).</p>
+<p><strong>Fit.</strong> The input is one number per day: 100 × <em>r</em>, the SPY daily log return in percent. The model is fitted on the 2,133 days from 16 July 2007 to 31 December 2015 by expectation–maximisation (Baum–Welch): starting from a guess, each day is given a soft weight for each state, the two normal distributions and the transition matrix are re-estimated from those weights, and the loop repeats until it converges (at most 500 iterations). Because EM can stop in a poor local optimum, it is run from 8 random starts and the fit with the highest training log-likelihood is kept. States are then relabelled so that state 0 has the lower variance, which removes the arbitrary numbering EM produces. The fitted parameters:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Mean daily return</th>
+<th>Daily s.d.</th>
+<th>Annualised volatility</th>
+<th>Stay probability</th>
+<th>Typical stay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calm</td>
+<td>+0.07%</td>
+<td>0.82%</td>
+<td>13%</td>
+<td>0.9914</td>
+<td>116 trading days</td>
+</tr>
+<tr>
+<td>Turbulent</td>
+<td>−0.14%</td>
+<td>2.47%</td>
+<td>39%</td>
+<td>0.9711</td>
+<td>35 trading days</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Filtering.</strong> The library's <code>predict_proba</code> is smoothed: it uses the whole sample, including later days, to judge each day, which would leak the future into any forecast test. The turbulence probability is therefore computed with the forward recursion only. Each day the previous belief is carried through the transition matrix, multiplied by how likely today's return is under each state's distribution, and normalised:</p>
+<div class="eq"><math display="block"><msub><mi>α</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>r</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mi>j</mi><mo stretchy="false">)</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.5em"/><mi>P</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mi>j</mi><mo>∣</mo><msub><mi>r</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>α</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>α</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac></math><span class="eqn">(2)</span></div>
+<p>For example, from a belief of 5% turbulent, the prediction step gives 5.7%. A −3% day is 3.7 standard deviations out under the calm distribution (density 0.0004) but only 1.2 under the turbulent one (density 0.083), so after normalising the belief is 92% turbulent. A +0.3% day from the same start gives 2%. The filtered probability is 0.999 on 10 October 2008, 0.006 on 1 June 2017, and 1.000 on both 16 March 2020 and 13 June 2022.</p>
+<figure class="img"><img src="file:///home/kronos/ssir/presentation/build/img/hmm_dark.png"><figcaption><span>FIG. 04</span>SPY (log scale) and the HMM&#x27;s filtered P(turbulent). The dashed line marks the start of the test period; the turbulent state picks out 2008, 2011, 2020 and 2022.</figcaption></figure>
+<h3><span class="hn">4.4</span>Wasserstein k-means</h3>
+<p><strong>Why.</strong> A two-state HMM on returns mostly measures the size of moves. Two periods can share the same volatility but differ in shape: steady drift, or a few violent days among quiet ones. Negative skew and fat tails are associated with stress. Horvath, Issa and Muguruza (2021) proposed clustering the whole distribution of returns in each window under the Wasserstein distance, and reported that it beats both the HMM and moment-based clustering on synthetic regime data. This tests whether shape carries information that size does not.</p>
+<p><strong>Windows.</strong> For every day <em>t</em>, the 20 returns from <em>t</em> − 19 to <em>t</em> are sorted from smallest to largest. Sorting discards the order of the days and keeps the month's distribution: position 1 is its worst day and position 20 its best. This gives 4,858 windows, the first ending on 10 August 2007; 2,114 end on or before 31 December 2015 and form the training set.</p>
+<p><strong>Distance.</strong> In one dimension, the 2-Wasserstein distance between two samples of equal size is the Euclidean distance between their sorted values, paired worst with worst and best with best, and the barycentre of a set of windows is the element-wise mean of their sorted values:</p>
+<div class="eq"><math display="block"><msubsup><mi>W</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false">(</mo><mi>μ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mrow><mo stretchy="false">(</mo><msubsup><mi>F</mi><mi>μ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>−</mo><msubsup><mi>F</mi><mi>ν</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mspace width="0.2em"/><mi>d</mi><mi>q</mi><mo>≈</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math><span class="eqn">(3)</span></div>
+<p>Wasserstein-2 k-means is therefore exactly ordinary k-means on sorted windows. This is exact, not an approximation. Horvath et al. used the 1-Wasserstein distance with median barycentres; the 2-Wasserstein form was chosen because it reduces to standard k-means.</p>
+<p><strong>Fit.</strong> k-means with <em>k</em> = 3 (20 random starts) is fitted on the training windows only. Every window from 2007 to 2026 is then assigned to its nearest centroid, so the labels are causal. Three variants separate scale from shape:</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Input to k-means</th>
+<th>Captures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wk_raw</code></td>
+<td>sorted returns as they are</td>
+<td>scale and shape</td>
+</tr>
+<tr>
+<td><code>wk_shape</code></td>
+<td>each sorted window minus its mean, divided by its own s.d.</td>
+<td>shape only</td>
+</tr>
+<tr>
+<td><code>moment_km</code></td>
+<td>mean, s.d., skew and kurtosis of each window, standardised</td>
+<td>the paper's baseline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Clusters.</strong> With raw windows the clusters are volatility levels:</p>
+<table>
+<thead>
+<tr>
+<th><code>wk_raw</code> cluster</th>
+<th>Days</th>
+<th>Annualised volatility</th>
+<th>Worst day</th>
+<th>Median day</th>
+<th>Best day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calm</td>
+<td>4,019</td>
+<td>12%</td>
+<td>−1.6%</td>
+<td>+0.05%</td>
+<td>+1.5%</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>761</td>
+<td>29%</td>
+<td>−3.8%</td>
+<td>−0.1%</td>
+<td>+3.6%</td>
+</tr>
+<tr>
+<td>Wild</td>
+<td>78</td>
+<td>77%</td>
+<td>−9.5%</td>
+<td>−1.2%</td>
+<td>+9.5%</td>
+</tr>
+</tbody>
+</table>
+<p>With scale removed, the clusters separate shape, at nearly the same raw volatility (0.95–1.06% a day):</p>
+<table>
+<thead>
+<tr>
+<th><code>wk_shape</code> cluster</th>
+<th>Skew</th>
+<th>Kurtosis</th>
+<th>Worst day (s.d.)</th>
+<th>Best day (s.d.)</th>
+<th>Share of days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left-skewed</td>
+<td>−0.73</td>
+<td>3.9</td>
+<td>−2.60</td>
+<td>+1.71</td>
+<td>34%</td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td>−0.12</td>
+<td>2.2</td>
+<td>−1.90</td>
+<td>+1.74</td>
+<td>36%</td>
+</tr>
+<tr>
+<td>Right-skewed</td>
+<td>+0.55</td>
+<td>3.5</td>
+<td>−1.81</td>
+<td>+2.43</td>
+<td>30%</td>
+</tr>
+</tbody>
+</table>
+<figure class="img"><img src="file:///home/kronos/ssir/presentation/build/img/wk_dark.png"><figcaption><span>FIG. 05</span>Wasserstein k-means barycentres as sorted 20-day returns, with scale (left) and with scale removed, showing shape only (right).</figcaption></figure>
+<p>The shape centroids differ almost only at their extremes: the left-skewed cluster is a month with one unusually bad day. Twenty observations make that fragile. The window ending 1 June 2017, nineteen quiet days and one −1.8% day, has a skew of −2.17 and is labelled left-skewed. The shape label changes about 32 times a year, against about 5 for the raw label.</p>
+<h3><span class="hn">4.5</span>Research direction: KV bounds</h3>
+<p><strong>Motivation.</strong> Both methods above are specified by hand: the HMM decides that a regime is a normal distribution, and Wasserstein k-means decides that it is the distribution of a 20-day window. The direction this project is working towards is an encoder-based regime embedding, a representation learned from the data, in which the regime is whatever about the past is needed to predict what comes next.</p>
+<p><strong>From BERT to compaction.</strong> In natural language, general-purpose encoders such as BERT (Devlin et al., 2019) are trained by masked language modelling: part of the input is hidden and the model learns to recover it. Masked modelling has been carried over to time series (for example PatchTST; Nie et al., 2023). The step taken here is to view masking in an autoregressive setting. A return series is autoregressive: each step is generated conditioned on the history. Masking a section of an autoregressive process means removing a span of that history and asking whether what follows can still be predicted. In a transformer language model this operation already exists under another name, context compaction: a span of the context is removed and replaced by a shorter summary, and the model continues from the summary instead. If the continuation is unchanged, the summary holds what mattered about the span. The summary's key–value (KV) cache entries, the state the model actually attends to, are then a compressed representation of the span: an embedding. Applied to market data, the compacted state of a stretch of history is a candidate regime embedding.</p>
+<p><strong>Novelty.</strong> To our knowledge, treating masked-span modelling of a time series as context compaction, and using the compacted KV state as the representation, has not been done in the time-series domain. The idea is imported from compaction and summarisation methods for language models.</p>
+<p><strong>Experiment.</strong> Before building it for time series, the idea was tested where compaction is best understood, in natural language. A context is given to a transformer language model together with a question whose answer depends on one span. That span's KV entries are replaced by the KV entries of a summary of the span, and the experiment asks whether the model can still make the required inference from the replaced KV. The KV bounds compare the summary's keys with the keys of the span they replace: a summary can under-cover the span, losing information a later query needs, or over-cover it.</p>
+<figure class="svg"><svg viewBox="0 0 760 330" class="dia"><defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A90A2"/></marker></defs><text x="24" y="40" class="lab">ORIGINAL CONTEXT  ·  KV CACHE</text><rect x="24" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="64" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="104" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="144" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="184" y="54" width="36" height="34" rx="4" fill="rgba(240,160,75,0.10)" stroke="#F0A04B"/><rect x="224" y="54" width="36" height="34" rx="4" fill="rgba(240,160,75,0.10)" stroke="#F0A04B"/><rect x="264" y="54" width="36" height="34" rx="4" fill="rgba(240,160,75,0.10)" stroke="#F0A04B"/><rect x="304" y="54" width="36" height="34" rx="4" fill="rgba(240,160,75,0.10)" stroke="#F0A04B"/><rect x="344" y="54" width="36" height="34" rx="4" fill="rgba(240,160,75,0.10)" stroke="#F0A04B"/><rect x="384" y="54" width="36" height="34" rx="4" fill="rgba(240,160,75,0.10)" stroke="#F0A04B"/><rect x="424" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="464" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="504" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="544" y="54" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="592" y="54" width="120" height="34" rx="4" fill="none" stroke="#8A90A2"/><text x="652.0" y="76" text-anchor="middle" class="q" fill="#ECEEF3">question</text><text x="302" y="112" text-anchor="middle" class="q" fill="#F0A04B">span the question depends on</text><path d="M304 124V168" stroke="#8A90A2" fill="none" marker-end="url(#ak)"/><text x="318" y="152" class="q">compact: replace the span’s KV with the KV of its summary</text><text x="24" y="196" class="lab">COMPACTED  ·  SUMMARY KV IN PLACE OF THE SPAN</text><rect x="24" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="64" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="104" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="144" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="184" y="210" width="36" height="34" rx="4" fill="rgba(79,195,199,0.14)" stroke="#4FC3C7"/><rect x="224" y="210" width="36" height="34" rx="4" fill="rgba(79,195,199,0.14)" stroke="#4FC3C7"/><rect x="264" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="304" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="344" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="384" y="210" width="36" height="34" rx="4" fill="none" stroke="#4A5064"/><rect x="432" y="210" width="120" height="34" rx="4" fill="none" stroke="#8A90A2"/><text x="492.0" y="232" text-anchor="middle" class="q" fill="#ECEEF3">question</text><text x="222" y="268" text-anchor="middle" class="q" fill="#4FC3C7">summary</text><path d="M552 227H570" stroke="#8A90A2" fill="none" marker-end="url(#ak)"/><text x="574" y="222" class="n">inference</text><text x="574" y="240" class="n">still holds?</text><text x="24" y="306" class="q">KV bounds compare the summary’s keys with the span’s: under-cover = information lost, over-cover = claims more than the span held.</text></svg><figcaption><span>FIG. 06</span>The KV-bounds experiment. The KV entries of the span a question depends on are replaced by the KV entries of a summary, and the test asks whether the model can still make the inference.</figcaption></figure>
+<p><strong>Result.</strong> The KV bounds distinguished cases where the replaced summary KV still supported the required inference from cases where it did not with an AUROC of 0.67: above chance (0.5), but too weak to rely on. The reading is that natural language is the harder domain. A span of text can carry many independent facts, any one of which a later question may need, so no short summary preserves all of them and no simple bound can tell which were kept. A span of returns is far lower-dimensional: Sections 4.3 and 4.4 suggest its predictive content is largely its volatility level and, more weakly, its shape. Compaction should therefore be easier to bound on time series than on language, which is the next experiment.</p>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 05</div><div class="bignum">05</div><h2>Results</h2></header>
+<p>Both regime models pass their synthetic sanity checks and describe real structure, but neither adds significant forecasting power over HAR + VIX.</p>
+<h3><span class="hn">5.1</span>Synthetic sanity checks</h3>
+<ul>
+<li><strong>HMM.</strong> Fitted on the synthetic SPY returns, its filtered turbulence probability detects the planted crisis regime with an AUC of 0.97. The planted inflation regime splits about evenly between the two states. That is expected: it differs mainly in the stock–bond correlation, which a model that sees only stock returns cannot observe.</li>
+<li><strong>Wasserstein k-means</strong> (<em>k</em> = 4, one cluster per planted regime), scored by the adjusted Rand index (1 = perfect recovery, 0 = chance):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>ARI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wk_raw</code></td>
+<td>0.495</td>
+</tr>
+<tr>
+<td><code>moment_km</code></td>
+<td>0.165</td>
+</tr>
+<tr>
+<td><code>wk_shape</code></td>
+<td>0.013</td>
+</tr>
+</tbody>
+</table>
+<p>Clustering the distribution recovers regimes three times better than clustering on moments, reproducing the direction of Horvath et al. The shape-only variant scoring zero is the intended negative control: the planted regimes are Gaussian and differ only in drift and scale, so a method that cannot see scale should find nothing. Had it scored high, it would have been leaking scale.</p>
+<h3><span class="hn">5.2</span>Out-of-sample forecasts</h3>
+<figure class="svg"><svg viewBox="0 0 760 296" class="dia"><line x1="250.0" y1="14" x2="250.0" y2="262" stroke="#232836"/><text x="250.0" y="282" text-anchor="middle" class="lab">−0.02</text><line x1="305.7142857142857" y1="14" x2="305.7142857142857" y2="262" stroke="#232836"/><text x="305.7142857142857" y="282" text-anchor="middle" class="lab">−0.01</text><line x1="417.1428571428571" y1="14" x2="417.1428571428571" y2="262" stroke="#232836"/><text x="417.1428571428571" y="282" text-anchor="middle" class="lab">+0.01</text><line x1="472.85714285714283" y1="14" x2="472.85714285714283" y2="262" stroke="#232836"/><text x="472.85714285714283" y="282" text-anchor="middle" class="lab">+0.02</text><line x1="528.5714285714286" y1="14" x2="528.5714285714286" y2="262" stroke="#232836"/><text x="528.5714285714286" y="282" text-anchor="middle" class="lab">+0.03</text><line x1="584.2857142857142" y1="14" x2="584.2857142857142" y2="262" stroke="#232836"/><text x="584.2857142857142" y="282" text-anchor="middle" class="lab">+0.04</text><line x1="640.0" y1="14" x2="640.0" y2="262" stroke="#232836"/><text x="640.0" y="282" text-anchor="middle" class="lab">+0.05</text><line x1="361.42857142857144" y1="8" x2="361.42857142857144" y2="266" stroke="#ECEEF3"/><text x="361.42857142857144" y="282" text-anchor="middle" class="lab" fill="#ECEEF3">0</text><text x="24" y="41" class="n" fill="#8A90A2">HMM, without VIX</text><rect x="361.42857142857144" y="24" width="200.57142857142856" height="24" fill="#4A5064"/><text x="570.0" y="41" text-anchor="start" class="v">+0.036  (vs HAR)</text><text x="24" y="81" class="n" fill="#ECEEF3">HMM</text><rect x="350.2857142857143" y="64" width="11.142857142857167" height="24" fill="#F0A04B"/><text x="342.2857142857143" y="81" text-anchor="end" class="v">−0.002</text><text x="24" y="121" class="n" fill="#ECEEF3">Wasserstein, raw</text><rect x="294.57142857142856" y="104" width="66.85714285714289" height="24" fill="#F0A04B"/><text x="286.57142857142856" y="121" text-anchor="end" class="v">−0.012</text><text x="24" y="161" class="n" fill="#ECEEF3">Wasserstein, shape</text><rect x="361.42857142857144" y="144" width="27.857142857142833" height="24" fill="#4FC3C7"/><text x="397.2857142857143" y="161" text-anchor="start" class="v">+0.005</text><text x="24" y="201" class="n" fill="#ECEEF3">Moment k-means</text><rect x="339.1428571428571" y="184" width="22.285714285714334" height="24" fill="#F0A04B"/><text x="331.1428571428571" y="201" text-anchor="end" class="v">−0.004</text><text x="24" y="241" class="n" fill="#ECEEF3">Skew and kurtosis</text><rect x="361.42857142857144" y="224" width="27.857142857142833" height="24" fill="#4FC3C7"/><text x="397.2857142857143" y="241" text-anchor="start" class="v">+0.005</text><line x1="24" y1="56" x2="736" y2="56" stroke="#232836" stroke-dasharray="3 4"/></svg><figcaption><span>FIG. 07</span>Change in out-of-sample R², test period 2016–2026. Top row: the HMM added to HAR alone. Other rows: each signal added to HAR + VIX. None is significant after correction.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>OOS R²</th>
+<th>Change</th>
+<th>Diebold–Mariano <em>t</em></th>
+<th><em>p</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HAR</td>
+<td>0.335</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>HAR + P(turbulent)</td>
+<td>0.371</td>
+<td>+0.036</td>
+<td>1.63</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>HAR + VIX (baseline)</td>
+<td>0.477</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>+ P(turbulent)</td>
+<td>0.475</td>
+<td>−0.002</td>
+<td>−0.16</td>
+<td>0.87</td>
+</tr>
+<tr>
+<td>+ <code>wk_raw</code> clusters</td>
+<td>0.465</td>
+<td>−0.012</td>
+<td>−0.69</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>+ <code>wk_shape</code> clusters</td>
+<td>0.482</td>
+<td>+0.005</td>
+<td>1.05</td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>+ <code>moment_km</code> clusters</td>
+<td>0.473</td>
+<td>−0.004</td>
+<td>−0.53</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>+ 20-day skew and kurtosis</td>
+<td>0.482</td>
+<td>+0.005</td>
+<td>1.99</td>
+<td>0.047</td>
+</tr>
+</tbody>
+</table>
+<p>Cluster labels enter the regression as two dummy variables, with the first cluster as reference.</p>
+<h3><span class="hn">5.3</span>Discussion</h3>
+<p><strong>HMM.</strong> Its turbulent periods line up with 2008, 2011, 2020 and 2022, and against HAR alone it helps marginally (R² 0.335 to 0.371, <em>p</em> = 0.10). With VIX in the regression it adds nothing. The reason is visible in its inputs: volatility clusters, so a two-state model of returns is in effect a smoothed, two-level volatility estimate. Its filtered probability correlates 0.71 to 0.75 with realized volatility and with log VIX, and VIX already prices what it knows about the coming month.</p>
+<p><strong>Wasserstein k-means.</strong> The raw clusters are volatility levels, which HAR measures more precisely, so they slightly worsen the forecast. Removing scale leaves interpretable shape clusters, which add half a point of R². The one nominally significant result, continuous skew and kurtosis at <em>p</em> = 0.047, is one of four variants tested against the same baseline; the Bonferroni threshold is 0.05 / 4 = 0.0125, so it does not survive. Twenty daily returns are too few to estimate a distribution's shape: a single day decides it.</p>
+<blockquote>
+<p>Both hypotheses are falsified cleanly. Regimes describe the market well, but the forward-looking part of what they say is already priced in VIX. That is the reason to move from hand-specified regimes to learned embeddings, and to test KV bounds on time series.</p>
+</blockquote>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 06</div><div class="bignum">06</div><h2>Live observatory</h2></header>
+<h3><span class="hn">6.1</span>The regime observatory</h3>
+<p>The observatory runs the HMM and the Wasserstein shapes on live Binance bars at three resolutions (10 seconds, 1 minute and 1 hour), served from a Python engine to a browser front end.</p>
+<ul>
+<li><strong>Causal by construction.</strong> Models are refitted only on past data, and a bar receives the same numbers whether it is computed live or in replay; this equivalence is tested. Any past moment can be replayed without hindsight.</li>
+<li><strong>One representation.</strong> Each bar is described by nine method outputs: the HMM turbulence probability, the distances to the calm, normal and wild shapes, volatility over 10, 60 and 240 bars, the 60-bar return and the 240-bar drawdown. The last five are simple state features of the bar series. All nine are standardised against a fixed reference window and projected onto three principal components, so each bar becomes a point in a state-space map where nearby points mean similar market states. The reference window forms a grey cloud of what normal looked like.</li>
+<li><strong>Robust to the feed.</strong> The WebSocket reader only queues incoming bars; a separate worker does the computation. This separation was introduced after per-bar model refits blocked the socket long enough for Binance to drop the connection on a keep-alive timeout.</li>
+</ul>
+<figure class="img"><img src="file:///home/kronos/ssir/presentation/build/img/obs_dec3.png"><figcaption><span>FIG. 08</span>The observatory on BTC at 12:00 UTC on 3 December 2026. The grey cloud is the reference window; the market has moved far outside it.</figcaption></figure>
+<h3><span class="hn">6.2</span>Case study: the 3 December 2026 BTC sell-off</h3>
+<p>On 3 December 2026 BTC fell 14.6% from high to low within the window studied. On the observatory's map, the market moved far outside its usual cloud (the first component reached about +4σ at 12:00 UTC). The figure compares when each detector first raised an alarm relative to the first leg of the sell-off (05:00 UTC, BTC 1-minute bars) with how often it raises alarms on ordinary days.</p>
+<figure class="svg"><svg viewBox="0 0 760 252" class="dia"><text x="736" y="30" text-anchor="end" class="lab">FALSE ALARMS / DAY</text><line x1="24" y1="84" x2="736" y2="84" stroke="#232836"/><text x="24" y="68" class="n">HMM</text><line x1="250" y1="64" x2="620" y2="64" stroke="#232836"/><circle cx="309.2" cy="64" r="6" fill="#E5534B"/><text x="321.2" y="68" class="v">−66 min</text><text x="736" y="69" text-anchor="end" class="big" fill="#E5534B">28.1</text><line x1="24" y1="124" x2="736" y2="124" stroke="#232836"/><text x="24" y="108" class="n">Representation jump</text><line x1="250" y1="104" x2="620" y2="104" stroke="#232836"/><circle cx="309.2" cy="104" r="6" fill="#E5534B"/><text x="321.2" y="108" class="v">−66 min</text><text x="736" y="109" text-anchor="end" class="big" fill="#E5534B">13.5</text><line x1="24" y1="164" x2="736" y2="164" stroke="#232836"/><text x="24" y="148" class="n">Wasserstein shape</text><line x1="250" y1="144" x2="620" y2="144" stroke="#232836"/><circle cx="548.4666666666667" cy="144" r="6" fill="#ECEEF3"/><text x="560.4666666666667" y="148" class="v">+31 min</text><text x="736" y="149" text-anchor="end" class="big" fill="#ECEEF3">1.8</text><line x1="24" y1="204" x2="736" y2="204" stroke="#232836"/><text x="24" y="188" class="n">Baseline: vol ratio</text><line x1="250" y1="184" x2="620" y2="184" stroke="#232836"/><circle cx="548.4666666666667" cy="184" r="6" fill="#ECEEF3"/><text x="560.4666666666667" y="188" class="v">+31 min</text><text x="736" y="189" text-anchor="end" class="big" fill="#ECEEF3">2.0</text><line x1="472.0" y1="44" x2="472.0" y2="210" stroke="#F0A04B" stroke-dasharray="4 4"/><text x="250.0" y="228" text-anchor="middle" class="lab" >−90</text><text x="324.0" y="228" text-anchor="middle" class="lab" >−60</text><text x="398.0" y="228" text-anchor="middle" class="lab" >−30</text><text x="472.0" y="228" text-anchor="middle" class="lab" fill="#F0A04B">LEG 1</text><text x="546.0" y="228" text-anchor="middle" class="lab" >+30</text><text x="620.0" y="228" text-anchor="middle" class="lab" >+60</text></svg><figcaption><span>FIG. 09</span>First alarm relative to leg 1 of the 3 December sell-off (05:00 UTC, BTC 1-minute bars), against each detector&#x27;s false-alarm rate on ordinary days.</figcaption></figure>
+<p>The HMM and the representation jump fired over an hour early, but at 28 and 13.5 alarms a day an early alarm carries little information. Among detectors with a usable alarm rate (about 2 a day), the Wasserstein shape detector fired at the same minute as the simple volatility-ratio baseline, 31 minutes after the first leg: once the noise is controlled, neither regime model saw the move earlier than plain volatility did. This is a single event, so it is a case study, not a statistic.</p>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 07</div><div class="bignum">07</div><h2>Limitations and future work</h2></header>
+<h3><span class="hn">7.1</span>Limitations</h3>
+<ul>
+<li><strong>Monitoring coverage.</strong> The 99.79% uptime is measured over the time the monitoring stack itself was running. The stack was not running continuously across the 9 days (it was down from 5 to 8 December), and the longest unbroken monitored stretch was 13.5 hours. A longer, unbroken run is needed before claiming multi-week reliability.</li>
+<li><strong>Retention.</strong> In storage-saving mode the lake keeps only a rolling window, so the captured order book has not yet accumulated into a research dataset.</li>
+<li><strong>Gold validation.</strong> The rebuilt book is checked with the crossed-book flag, but not yet against later snapshots, which would be a stronger correctness test.</li>
+<li><strong>Statistical power.</strong> The test period 2016–2026 contains only a handful of independent volatility episodes.</li>
+<li><strong>KV bounds.</strong> The only test so far is in natural language, and its AUROC of 0.67 is weak. The time-series version has not yet been built.</li>
+<li><strong>Single event.</strong> The live comparison rests on one sell-off.</li>
+<li><strong>Trader scope.</strong> The trader runs a single moving-average strategy on the testnet with small position limits; it demonstrates the reconciliation design, not profitability.</li>
+</ul>
+<h3><span class="hn">7.2</span>Future work</h3>
+<ul>
+<li>Feed order-book features from the gold layer (spread, depth, imbalance) into the regime methods, since they are not priced by VIX in the way realized volatility is.</li>
+<li>Gate the trader by regime and backtest it with and without the gate.</li>
+<li>Move the lake to Azure Data Lake Storage Gen2 and keep everything, so captured history grows into a dataset.</li>
+<li>Build KV bounds for time series: train a small autoregressive transformer on returns, compact spans of history into summary KV, measure whether the forecast survives, and test the summary KV as a regime embedding in the same harness.</li>
+<li>Choose targets that VIX does not price directly, such as the stock–bond correlation.</li>
+</ul>
+</section><section class="chapter"><header class="ch"><div class="eb">CHAPTER 08</div><div class="bignum">08</div><h2>Conclusion</h2></header>
+<p>The project built a trader and an ingestor that trust the exchange rather than their own memory: they reconcile, record gaps and re-anchor. It built a pipeline that can be replayed from an untouched raw record, deployed by a single push and monitored as it ran. On that foundation, two regime-detection methods were fitted and tested with every step documented. Both describe real regimes, and neither forecasts next-month volatility beyond what VIX already prices. That negative result is clean and reproducible. It points future work two ways: towards information the options market does not already price, starting with the order book the pipeline now captures, and towards learned regime embeddings, through KV bounds on time series.</p>
+</section><section class="chapter refs"><header class="ch"><div class="eb">REFERENCES</div><h2>References</h2></header>
+<ol>
+<li>Binance. <em>Spot API: How to manage a local order book correctly.</em> Binance developer documentation.</li>
+<li>Hamilton, J. D. (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. <em>Econometrica</em>, 57(2), 357–384.</li>
+<li>Corsi, F. (2009). A simple approximate long-memory model of realized volatility. <em>Journal of Financial Econometrics</em>, 7(2), 174–196.</li>
+<li>Diebold, F. X., &amp; Mariano, R. S. (1995). Comparing predictive accuracy. <em>Journal of Business &amp; Economic Statistics</em>, 13(3), 253–263.</li>
+<li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, 55(3), 703–708.</li>
+<li>Horvath, B., Issa, Z., &amp; Muguruza, A. (2021). Clustering market regimes using the Wasserstein distance. arXiv:2110.11848.</li>
+<li>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. <em>NAACL 2019</em>.</li>
+<li>Nie, Y., Nguyen, N. H., Sinthong, P., &amp; Kalagnanam, J. (2023). A time series is worth 64 words: Long-term forecasting with transformers. <em>ICLR 2023</em>.</li>
+<li>Armbrust, M., et al. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. <em>CIDR 2021</em>.</li>
+</ol>
+</section><section class="chapter refs"><header class="ch"><div class="eb">APPENDIX</div><h2>Reproducibility</h2></header>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Repository</th>
+<th>Run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trader</td>
+<td><code>trader/</code></td>
+<td><code>uv run python main.py</code> (testnet); <code>uv run pytest</code> (25 tests)</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td><code>pipeline/</code></td>
+<td><code>docker compose up -d --build</code>; <code>git push</code> deploys to the Azure VM</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td><code>ssir/notebooks/</code></td>
+<td>notebooks 01 (HMM) and 02 (Wasserstein k-means)</td>
+</tr>
+<tr>
+<td>Observatory</td>
+<td><code>ssir/ssir/observatory/</code>, <code>fe/</code></td>
+<td><code>fe/run.sh</code>, then open the browser view</td>
+</tr>
+</tbody>
+</table>
+<p>Design decisions for the pipeline are recorded in <code>pipeline/docs/adr/</code> (ADR-0001 to ADR-0006), and component specifications in <code>pipeline/specs/</code>.</p></section></body></html>

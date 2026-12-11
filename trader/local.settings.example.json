@@ -1,0 +1,12 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "TRADER_MODE": "test",
+    "BINANCE_API_KEY": "your-testnet-key",
+    "BINANCE_SECRET": "your-testnet-secret",
+    "TRADER_STORAGE_CONNECTION": "your-storage-connection-string",
+    "TRADER_CONTAINER": "trader-state"
+  }
+}

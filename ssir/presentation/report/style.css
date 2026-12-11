@@ -1,0 +1,99 @@
+@page {
+  size: A4;
+  margin: 22mm 24mm 24mm 24mm;
+  background: #0A0C12;
+  @bottom-left { content: "DETECTING MARKET REGIMES"; font: 6.5pt "JetBrains Mono"; letter-spacing: .22em; color: #4A5064; vertical-align: top; padding-top: 6mm; }
+  @bottom-right { content: counter(page, decimal-leading-zero); font: 6.5pt "JetBrains Mono"; letter-spacing: .1em; color: #8A90A2; vertical-align: top; padding-top: 6mm; }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+:root { --bg: #0A0C12; --ink: #ECEEF3; --body: #C9CDD6; --dim: #8A90A2; --faint: #4A5064; --line: #232836; --panel: #10131B; --amber: #F0A04B; --teal: #4FC3C7; --red: #E5534B; }
+html { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--body); font: 11.4pt/1.52 "EB Garamond", Garamond, serif; font-feature-settings: "onum" 1, "kern" 1, "liga" 1; hyphens: auto; }
+p { margin: 0 0 .62em; text-align: justify; orphans: 3; widows: 3; }
+b, strong { color: var(--ink); font-weight: 600; }
+em { color: var(--ink); }
+a { color: inherit; }
+
+.eb { font: 500 6.8pt "JetBrains Mono", monospace; letter-spacing: .24em; color: var(--dim); text-transform: uppercase; }
+
+/* ---------------- cover */
+.cover { page: cover; height: 297mm; box-sizing: border-box; padding: 26mm 24mm 20mm; position: relative; break-after: page; }
+.cover .rule { width: 14mm; height: 1.2pt; background: var(--amber); margin: 46mm 0 9mm; }
+.cover h1 { font: 400 50pt/1.02 "EB Garamond"; color: var(--ink); margin: 0; letter-spacing: -.01em; }
+.cover .sub { font: italic 15pt/1.4 "EB Garamond"; color: var(--dim); max-width: 120mm; margin: 9mm 0 0; text-align: left; }
+.cover .parts { margin-top: 16mm; display: flex; gap: 11mm; font: 7.4pt "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.cover .parts b { color: var(--amber); font-weight: 500; margin-right: 2mm; }
+.cover .who { margin-top: 18mm; }
+.cover .author { font: 400 17pt "EB Garamond"; color: var(--ink); margin-top: 2.5mm; }
+.cover .det { font: 10.5pt "EB Garamond"; color: var(--dim); }
+.cover .cbar { position: absolute; left: 24mm; right: 24mm; bottom: 20mm; }
+.cover .cbar .cap { margin-top: 3mm; color: var(--faint); font-size: 6pt; }
+svg.barcode { width: 100%; display: block; }
+svg.barcode .lab { font: 7.5px "JetBrains Mono"; fill: #4A5064; letter-spacing: .1em; }
+
+/* ---------------- contents */
+.toc { break-after: page; padding-top: 18mm; }
+.toc ol { list-style: none; padding: 0; margin: 12mm 0 0; }
+.toc li { display: grid; grid-template-columns: 14mm 1fr; border-top: .5pt solid var(--line); padding: 3.2mm 0 3.4mm; }
+.toc .tn { font: 8pt "JetBrains Mono"; color: var(--amber); letter-spacing: .1em; padding-top: 1.6mm; }
+.toc .tt { font: 400 17pt/1.2 "EB Garamond"; color: var(--ink); }
+.toc .ts { grid-column: 2; font: italic 9.6pt/1.4 "EB Garamond"; color: var(--dim); margin-top: .6mm; }
+
+/* ---------------- chapters */
+.chapter { break-before: page; }
+header.ch { position: relative; margin: 0 0 9mm; padding-top: 4mm; border-bottom: .5pt solid var(--line); padding-bottom: 6mm; }
+header.ch .bignum { position: absolute; right: -2mm; top: -10mm; font: 400 96pt/1 "EB Garamond"; color: #161A25; z-index: -1; }
+header.ch h2 { font: 400 30pt/1.1 "EB Garamond"; color: var(--ink); margin: 5mm 0 0; letter-spacing: -.005em; }
+h3 { font: 400 15pt/1.25 "EB Garamond"; color: var(--ink); margin: 7.5mm 0 2.5mm; break-after: avoid; }
+h3 .hn { font: 7.4pt "JetBrains Mono"; color: var(--amber); letter-spacing: .12em; margin-right: 3.2mm; vertical-align: .22em; }
+h3 + p, h3 + ul, h3 + ol { break-before: avoid; }
+
+ul, ol { margin: .2em 0 .9em; padding-left: 6mm; }
+li { margin: 0 0 .32em; padding-left: 1mm; }
+ul { list-style: none; }
+ul > li::before { content: "—"; color: var(--faint); margin-left: -6mm; display: inline-block; width: 6mm; }
+ol { list-style: none; counter-reset: n; }
+ol > li { counter-increment: n; }
+ol > li::before { content: counter(n, decimal-leading-zero); font: 7.2pt "JetBrains Mono"; color: var(--amber); margin-left: -7mm; display: inline-block; width: 7mm; vertical-align: .12em; }
+
+code { font: 8.6pt "JetBrains Mono"; color: #D4D8E0; background: #151925; padding: .2mm 1mm; border-radius: 1.2pt; }
+pre { background: var(--panel); border: .5pt solid var(--line); border-left: 1.2pt solid var(--amber); padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.4pt; line-height: 1.55; color: #C9CDD6; }
+
+blockquote { margin: 7mm 0 7mm; padding: 1mm 0 1mm 6mm; border-left: 1.2pt solid var(--amber); break-inside: avoid; }
+blockquote p { font: italic 15.5pt/1.38 "EB Garamond"; color: var(--ink); text-align: left; margin: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 6mm; font: 8.4pt/1.42 "Inter", sans-serif; break-inside: auto; }
+th { font: 500 6.4pt "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: left; padding: 0 4mm 2.2mm 0; border-bottom: .6pt solid var(--faint); vertical-align: bottom; }
+td { padding: 2.3mm 4mm 2.3mm 0; border-bottom: .5pt solid var(--line); vertical-align: top; color: #B5BAC5; }
+td:first-child { color: var(--ink); font-weight: 500; }
+tr { break-inside: avoid; }
+td code { font-size: 7.4pt; }
+
+figure { margin: 6mm 0 7mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border: .5pt solid var(--line); }
+figure.svg svg { width: 100%; display: block; }
+figcaption { font: italic 9.2pt/1.4 "EB Garamond"; color: var(--dim); margin-top: 3mm; text-align: left; }
+figcaption span { font: normal 6.6pt "JetBrains Mono"; letter-spacing: .18em; color: var(--amber); margin-right: 3mm; }
+
+svg.dia { font-family: "Inter", sans-serif; }
+svg.dia .n { font-size: 14px; font-weight: 500; fill: #ECEEF3; }
+svg.dia .q { font-size: 11.5px; fill: #8A90A2; }
+svg.dia .v { font: 11.5px "JetBrains Mono"; fill: #ECEEF3; }
+svg.dia .big { font: 18px "EB Garamond"; }
+svg.dia .lab { font: 500 9.5px "JetBrains Mono"; letter-spacing: .14em; fill: #8A90A2; }
+
+.eq { display: flex; align-items: center; margin: 4.5mm 0 5mm; padding: 3.5mm 0; border-top: .5pt solid var(--line); border-bottom: .5pt solid var(--line); break-inside: avoid; }
+.eq math { flex: 1; color: var(--ink); font-family: "Asana Math", "DejaVu Math TeX Gyre", math; font-size: 10.8pt; }
+.eq .eqn { font: 7.4pt "JetBrains Mono"; color: var(--faint); letter-spacing: .08em; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 9mm 0 0; border-top: .5pt solid var(--line); padding-top: 5mm; break-inside: avoid; }
+.stats .sv { font: 400 25pt/1.05 "EB Garamond"; color: var(--ink); font-feature-settings: "lnum" 1; }
+.stats > div:nth-child(3) .sv { color: var(--amber); }
+.stats .sl { font: 6.4pt/1.5 "JetBrains Mono"; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-top: 2mm; }
+
+.refs ol > li { font-size: 10.4pt; line-height: 1.42; margin-bottom: .5em; }
+.toc ol > li::before { content: none; display: none; }
+.toc li { padding: 2.6mm 0 2.8mm; }
+.toc .tt { font-size: 15.5pt; }

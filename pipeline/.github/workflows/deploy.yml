@@ -1,0 +1,29 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ssh setup
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.VM_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: copy code
+        run: |
+          rsync -az --delete --exclude .git --exclude data --exclude logs \
+            -e "ssh -i ~/.ssh/deploy_key" ./ "${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:pipeline/"
+
+      - name: restart
+        run: |
+          ssh -i ~/.ssh/deploy_key "${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}" \
+            "cd pipeline && mkdir -p data logs && docker compose up -d --build"

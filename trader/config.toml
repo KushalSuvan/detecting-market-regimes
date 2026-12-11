@@ -1,0 +1,29 @@
+# Production settings (real money). Not secret; keys live in .env.
+# Fund the account with only what the limits below allow.
+
+[strategy]
+name = "mac"                      # a key in strategies/__init__.py
+params = { symbol = "BTC/USDT", timeframe = "1h", slow = 100, fast = 10, weight = 0.99 }
+
+[market]
+venue = "binance"
+quote = "USDT"
+symbols = ["BTC/USDT"]            # every symbol this bot may hold; anything held but not targeted is sold
+
+[cycle]
+max_signal_age_minutes = 130      # refuse to trade on bars older than this (1h bars: last closed bar opened ~60-65 min ago)
+max_tracking_error_pct = 2        # halt if a holding ends this far from target (or 2x the exchange minimum, if larger)
+
+[paths]
+state = "state/state.json"
+trades = "state/trades.csv"
+
+[limits.default]
+max_order_usdt = 50               # largest single order value
+max_position_usdt = 100           # largest position value after an order
+
+[limits.symbols."BTC/USDT"]
+max_position_usdt = 100
+
+[limits.account]
+max_drawdown_pct = 10             # halt if equity falls this far below its high-water mark

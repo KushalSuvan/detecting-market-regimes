@@ -1,0 +1,13 @@
+.git*
+.venv
+.env
+.env.test
+local.settings.json
+__pycache__
+notebooks
+tests
+state
+freeze.py
+uv.lock
+pyproject.toml
+.python-version

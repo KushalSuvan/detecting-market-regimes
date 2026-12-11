@@ -1,0 +1,54 @@
+services:
+  ingestor:
+    build: ./ingestor
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      SYMBOLS: BTCUSDT,ETHUSDT
+    volumes:
+      - ./data:/data
+    ports: ["8000:8000"]
+
+  lakehouse:
+    build: { context: ., dockerfile: lakehouse/Dockerfile }
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      RETENTION_HOURS: "1"
+
+  pushgateway:
+    image: prom/pushgateway:v1.11.0
+    restart: unless-stopped
+    ports: ["9091:9091"]
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=300MB
+    volumes:
+      - ./ops/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/pipeline.json
+    volumes:
+      - ./ops/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["3000:3000"]
+
+volumes:
+  prometheus-data:
+  grafana-data:
